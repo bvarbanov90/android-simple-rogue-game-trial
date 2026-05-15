@@ -314,6 +314,18 @@ A tiny sprite-based survival action game for Android inspired by Vampire Survivo
 - Keep `app\libs\mainactivity-prebuilt.jar` tracked until real `MainActivity.kt` source is restored.
 - Generated decompiler downloads under `tools\decompile\` are ignored; recovery notes under `tools\recovery\` are preserved.
 
+## Publish To GitHub
+- Local repository branch:
+  `main`
+- Intended remote:
+  `https://github.com/bvarbanov90/android-simple-rogue-game-trial.git`
+- If GitHub CLI is not authenticated, run:
+  `gh auth login`
+- Then create the public GitHub repository and push:
+  `gh repo create bvarbanov90/android-simple-rogue-game-trial --public --source . --remote origin --push --description "Android Kotlin roguelike survival game prototype"`
+- If the repository already exists, push with:
+  `git push -u origin main`
+
 ## Build Release APK Only
 1. Run:
    `.\gradlew.bat :app:assembleRelease`

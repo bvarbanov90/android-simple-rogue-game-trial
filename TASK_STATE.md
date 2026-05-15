@@ -4,8 +4,13 @@ Updated: 2026-05-15
 Project: `android-simple-rogue-game-trial`
 
 ## Current Status
-- Build is healthy after the latest HUD/model pass (`:app:compileDebugSources`, `:app:assembleDebug`, and `:app:assembleRelease` passed).
-- Git repository setup is in progress with Android-focused ignore rules, CI workflow, Dependabot config, repo metadata, and safe signing-template files.
+- Build is healthy after the latest repo/CI pass (`:app:compileDebugSources`, `:app:lintDebug`, `:app:testDebugUnitTest`, and `:app:assembleDebug` passed).
+- Local Git repository exists on branch `main`.
+- Initial repo commit exists:
+  - `f2f32e2 Initial Android rogue-like project with CI`
+- `origin` is set to:
+  - `https://github.com/bvarbanov90/android-simple-rogue-game-trial.git`
+- GitHub CLI is installed but not authenticated; publishing is blocked until `gh auth login` is completed or the remote repo is created manually.
 - APK outputs exist:
   - `app/build/outputs/apk/debug/app-debug.apk`
   - `app/build/outputs/apk/release/app-release.apk`
@@ -32,6 +37,10 @@ Project: `android-simple-rogue-game-trial`
 5. Rebuild debug/release and smoke-test on device.
 
 ## Latest Completed Work
+- Initialized local Git repository on `main`.
+- Created initial project commit with Android source, Gradle wrapper, prebuilt activity jar, recovery notes, and CI/config files.
+- Installed GitHub CLI via `winget`; `gh repo create ... --push` is blocked because `gh` has no authenticated GitHub session yet.
+- Added intended GitHub remote URL for `bvarbanov90/android-simple-rogue-game-trial`.
 - Added GitHub Actions CI workflow for compile, lint, unit tests, and debug APK build.
 - Added Dependabot config for GitHub Actions and Gradle dependencies.
 - Added `.gitattributes`, `.editorconfig`, stronger `.gitignore`, `CONTRIBUTING.md`, and `keystore.properties.example`.
@@ -56,4 +65,4 @@ Project: `android-simple-rogue-game-trial`
 
 ## Next Safe Resume Point
 - Source restore remains the main blocker for deeper menu/shop UI rewrites. Gameplay/rendering/resource work can continue in editable files.
-- GitHub publishing is blocked unless a remote repository exists or `gh`/API credentials with repo-creation permissions are available locally.
+- To finish publishing, run `gh auth login`, then `gh repo create bvarbanov90/android-simple-rogue-game-trial --public --source . --remote origin --push --description "Android Kotlin roguelike survival game prototype"`.
