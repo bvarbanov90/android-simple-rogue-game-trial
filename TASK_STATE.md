@@ -10,6 +10,7 @@ Project: `android-simple-rogue-game-trial`
   - `f2f32e2 Initial Android rogue-like project with CI`
 - `origin` is set to:
   - `https://github.com/bvarbanov90/android-simple-rogue-game-trial.git`
+- `gradle.properties` does not track machine-specific `org.gradle.java.home`; CI supplies JDK 17 through `actions/setup-java`.
 - GitHub CLI is installed but not authenticated; publishing is blocked until `gh auth login` is completed or the remote repo is created manually.
 - APK outputs exist:
   - `app/build/outputs/apk/debug/app-debug.apk`
@@ -41,6 +42,7 @@ Project: `android-simple-rogue-game-trial`
 - Created initial project commit with Android source, Gradle wrapper, prebuilt activity jar, recovery notes, and CI/config files.
 - Installed GitHub CLI via `winget`; `gh repo create ... --push` is blocked because `gh` has no authenticated GitHub session yet.
 - Added intended GitHub remote URL for `bvarbanov90/android-simple-rogue-game-trial`.
+- Removed tracked Windows-only `org.gradle.java.home` to keep GitHub Actions portable.
 - Added GitHub Actions CI workflow for compile, lint, unit tests, and debug APK build.
 - Added Dependabot config for GitHub Actions and Gradle dependencies.
 - Added `.gitattributes`, `.editorconfig`, stronger `.gitignore`, `CONTRIBUTING.md`, and `keystore.properties.example`.

@@ -335,9 +335,9 @@ A tiny sprite-based survival action game for Android inspired by Vampire Survivo
 ## Java / Android Studio Setup Notes
 - Android Studio is installed at:
   `C:\Program Files\Android\Android Studio`
-- This repo is configured to use Android Studio's bundled JBR in:
-  - `gradle.properties`
-  - `gradlew.bat` fallback when `JAVA_HOME` is not already set.
+- CI uses `actions/setup-java` with Temurin JDK 17.
+- Local Windows terminal builds use the `gradlew.bat` fallback when `JAVA_HOME` is not already set.
+- `gradle.properties` intentionally does not track a machine-specific `org.gradle.java.home` path so GitHub Actions can build on Linux.
 - You can build from a fresh terminal without manually exporting `JAVA_HOME`.
 
 ## Recovery Note (MainActivity)
