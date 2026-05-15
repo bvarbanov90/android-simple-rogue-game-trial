@@ -1,0 +1,18 @@
+<resources>
+    <color name="game_bg">#080D12</color>
+    <color name="board_bg">#111923</color>
+    <color name="wall">#28313D</color>
+    <color name="floor">#A9B2BE</color>
+    <color name="player">#3DDC84</color>
+    <color name="enemy">#FF6B6B</color>
+    <color name="stairs">#FFD166</color>
+    <color name="ui_text">#F1F3F5</color>
+    <color name="ui_subtext">#B0B8C2</color>
+    <color name="ui_button_top">#263646</color>
+    <color name="ui_button_bottom">#17232E</color>
+    <color name="ui_button_pressed_top">#3B4F61</color>
+    <color name="ui_button_pressed_bottom">#20303E</color>
+    <color name="ui_button_stroke">#7AA8C7</color>
+    <color name="ui_button_disabled">#2B3037</color>
+    <color name="ui_gold">#FFD166</color>
+</resources>

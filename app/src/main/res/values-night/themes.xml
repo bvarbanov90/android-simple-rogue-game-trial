@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.SimpleRogue" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/game_bg</item>
+        <item name="android:navigationBarColor">@color/game_bg</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:buttonStyle">@style/Widget.SimpleRogue.Button</item>
+        <item name="colorAccent">@color/ui_gold</item>
+    </style>
+</resources>

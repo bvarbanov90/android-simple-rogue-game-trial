@@ -1,0 +1,1070 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateLayoutChanges="true"
+    android:background="@color/game_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="4dp"
+        android:text="@string/status_placeholder"
+        android:textColor="@color/ui_text"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/messageText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:text="@string/welcome_message"
+        android:textColor="@color/ui_subtext"
+        android:textSize="14sp"
+        android:layout_marginBottom="8dp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:animateLayoutChanges="true"
+        android:layout_marginBottom="10dp">
+
+        <com.example.simplerogue.GameBoardView
+            android:id="@+id/gameBoard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/board_bg" />
+
+        <Button
+            android:id="@+id/pauseRunButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="10dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/pause_button"
+            android:visibility="gone" />
+
+        <ScrollView
+            android:id="@+id/mainMenuPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#D8161A23"
+            android:fillViewport="true"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/menuTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/menu_title"
+                android:textColor="@color/ui_text"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/menuSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:gravity="center"
+                android:text="@string/menu_subtitle"
+                android:textColor="@color/ui_subtext"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/menuCoinsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/menu_coins_placeholder"
+                android:textColor="@color/ui_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/menuMetaText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="10dp"
+                android:gravity="center"
+                android:text="@string/menu_meta_placeholder"
+                android:textColor="@color/ui_subtext"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/heroNameText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/hero_name_placeholder"
+                android:textColor="@color/ui_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/heroDescriptionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/hero_desc_placeholder"
+                android:textColor="@color/ui_subtext"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/heroUnlockHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="center"
+                android:text="@string/hero_unlock_hint_placeholder"
+                android:textColor="@color/ui_subtext"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/contractNameText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/contract_name_placeholder"
+                android:textColor="@color/ui_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/contractDescriptionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="center"
+                android:text="@string/contract_desc_placeholder"
+                android:textColor="@color/ui_subtext"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/prevContractButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/contract_prev" />
+
+                <Button
+                    android:id="@+id/nextContractButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/contract_next" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/mapNameText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/map_name_placeholder"
+                android:textColor="@color/ui_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/mapDescriptionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="center"
+                android:text="@string/map_desc_placeholder"
+                android:textColor="@color/ui_subtext"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/prevMapButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/map_prev" />
+
+                <Button
+                    android:id="@+id/nextMapButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/map_next" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/unlockMapButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/map_unlock" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/prevHeroButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/hero_prev" />
+
+                <Button
+                    android:id="@+id/nextHeroButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/hero_next" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/unlockHeroButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/hero_unlock" />
+
+            <Button
+                android:id="@+id/startRunButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/start_run" />
+
+            <Button
+                android:id="@+id/openShopButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/shop_button" />
+
+            <Button
+                android:id="@+id/openJournalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/journal_button" />
+
+            <Button
+                android:id="@+id/openBountyButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/bounty_board_button" />
+
+            <Button
+                android:id="@+id/openOptionsButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/options_button" />
+
+            <TextView
+                android:id="@+id/bountyBoardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/bounty_board_title"
+                android:textColor="@color/ui_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/bountyRotationText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/bounty_rotation_placeholder"
+                android:textColor="@color/ui_subtext"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/bountyOverviewText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="6dp"
+                android:gravity="center"
+                android:text="@string/bounty_overview_placeholder"
+                android:textColor="@color/ui_subtext"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/bountyClaim1Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/bounty_claim_placeholder" />
+
+            <Button
+                android:id="@+id/bountyClaim2Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/bounty_claim_placeholder" />
+
+            <Button
+                android:id="@+id/bountyClaim3Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/bounty_claim_placeholder" />
+
+            <TextView
+                android:id="@+id/relicProtocolsTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/relic_protocols_title"
+                android:textColor="@color/ui_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/relicProtocol1Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/relic_protocol_placeholder" />
+
+            <Button
+                android:id="@+id/relicProtocol2Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/relic_protocol_placeholder" />
+
+            <Button
+                android:id="@+id/relicProtocol3Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/relic_protocol_placeholder" />
+
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/upgradePanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#C0181B21"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/upgradeTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:text="@string/level_up_title"
+                android:textColor="@color/ui_text"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/upgradeOption1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/upgrade_placeholder" />
+
+            <Button
+                android:id="@+id/upgradeOption2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/upgrade_placeholder" />
+
+            <Button
+                android:id="@+id/upgradeOption3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/upgrade_placeholder" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/runOverPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#D8181D26"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/runOverTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/run_over_title"
+                android:textColor="@color/ui_text"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/runOverSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:gravity="center"
+                android:text="@string/run_over_summary_placeholder"
+                android:textColor="@color/ui_subtext"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/runOverReturnButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/return_menu" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/runPausePanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#D4181E28"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/pauseTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:text="@string/pause_title"
+                android:textColor="@color/ui_text"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/pauseHintText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:gravity="center"
+                android:text="@string/pause_hint"
+                android:textColor="@color/ui_subtext"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/pauseControlSchemeButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/pause_control_scheme" />
+
+            <Button
+                android:id="@+id/pauseAimModeButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/pause_aim_mode" />
+
+            <Button
+                android:id="@+id/pauseOptionsButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="@string/options_button" />
+
+            <Button
+                android:id="@+id/pauseResumeButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/pause_resume" />
+
+            <Button
+                android:id="@+id/pauseReturnMenuButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/return_menu" />
+        </LinearLayout>
+
+        <ScrollView
+            android:id="@+id/optionsPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#D0111722"
+            android:fillViewport="true"
+            android:padding="20dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/optionsTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/options_title"
+                    android:textColor="@color/ui_text"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/optionsSummaryText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:gravity="center"
+                    android:text="@string/options_summary_placeholder"
+                    android:textColor="@color/ui_subtext"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/optionsHudDetailButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/options_hud_detail" />
+
+                <Button
+                    android:id="@+id/optionsFxDetailButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/options_fx_detail" />
+
+                <Button
+                    android:id="@+id/optionsControlGuidesButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/options_control_guides" />
+
+                <Button
+                    android:id="@+id/optionsAimHintButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/options_aim_hint" />
+
+                <Button
+                    android:id="@+id/optionsDamageOverlayButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/options_damage_overlay" />
+
+                <Button
+                    android:id="@+id/optionsCloseButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/options_close" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:id="@+id/shopPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#D0141720"
+            android:fillViewport="true"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/shopTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/shop_title"
+                    android:textColor="@color/ui_text"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/shopCurrencyText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/shop_currency_placeholder"
+                    android:textColor="@color/ui_subtext"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/shopItemVitality"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/shop_vitality" />
+
+                <Button
+                    android:id="@+id/shopItemSwiftness"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/shop_swiftness" />
+
+                <Button
+                    android:id="@+id/shopItemMagnetism"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/shop_magnetism" />
+
+                <Button
+                    android:id="@+id/shopItemArsenal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/shop_arsenal" />
+
+                <Button
+                    android:id="@+id/shopItemProsperity"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/shop_prosperity" />
+
+                <TextView
+                    android:id="@+id/shopOfferTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/shop_offers_title"
+                    android:textColor="@color/ui_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/shopOffer1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/shop_offer_placeholder" />
+
+                <Button
+                    android:id="@+id/shopOffer2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/shop_offer_placeholder" />
+
+                <Button
+                    android:id="@+id/shopOffer3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/shop_offer_placeholder" />
+
+                <Button
+                    android:id="@+id/shopRerollButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/shop_reroll" />
+
+                <Button
+                    android:id="@+id/shopCloseButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/shop_close" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView
+            android:id="@+id/bountyPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#D1121823"
+            android:fillViewport="true"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/bountyPanelTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/bounty_board_title"
+                    android:textColor="@color/ui_text"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/bountyPanelSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/bounty_overview_placeholder"
+                    android:textColor="@color/ui_subtext"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/bountyPanelRotation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/bounty_rotation_placeholder"
+                    android:textColor="@color/ui_subtext"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/bountyBoardClaim1Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/bounty_claim_placeholder" />
+
+                <Button
+                    android:id="@+id/bountyBoardClaim2Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/bounty_claim_placeholder" />
+
+                <Button
+                    android:id="@+id/bountyBoardClaim3Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/bounty_claim_placeholder" />
+
+                <Button
+                    android:id="@+id/bountyBoardRerollButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:text="@string/bounty_reroll_button" />
+
+                <TextView
+                    android:id="@+id/bountyBoardProtocolTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/relic_protocols_title"
+                    android:textColor="@color/ui_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/bountyBoardProtocolPageText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/bounty_overview_placeholder"
+                    android:textColor="@color/ui_subtext"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/bountyBoardProtocolPrevButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Prev Protocols" />
+
+                    <Button
+                        android:id="@+id/bountyBoardProtocolNextButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="Next Protocols" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/bountyBoardProtocol1Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/relic_protocol_placeholder" />
+
+                <Button
+                    android:id="@+id/bountyBoardProtocol2Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/relic_protocol_placeholder" />
+
+                <Button
+                    android:id="@+id/bountyBoardProtocol3Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/relic_protocol_placeholder" />
+
+                <TextView
+                    android:id="@+id/bountyHistoryTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/bounty_history_title"
+                    android:textColor="@color/ui_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/bountyHistoryText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/bounty_history_placeholder"
+                    android:textColor="@color/ui_subtext"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/bountyCloseButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bounty_close_button" />
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/journalPanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#D112151D"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/journalTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/journal_title"
+                android:textColor="@color/ui_text"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <HorizontalScrollView
+                android:id="@+id/journalTabScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:fillViewport="true"
+                android:scrollbars="horizontal">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/journalTabOverviewButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/journal_tab_overview" />
+
+                    <Button
+                        android:id="@+id/journalTabSkillsButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/journal_tab_skills" />
+
+                    <Button
+                        android:id="@+id/journalTabProtocolsButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/journal_tab_protocols" />
+
+                    <Button
+                        android:id="@+id/journalTabMonstersButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/journal_tab_monsters" />
+
+                    <Button
+                        android:id="@+id/journalTabArchivesButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/journal_tab_archives" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <ScrollView
+                android:id="@+id/journalScroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/journalOverviewText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/journal_overview_placeholder"
+                        android:textColor="@color/ui_subtext"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/journalSkillsText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/journal_skills_placeholder"
+                        android:textColor="@color/ui_text"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/journalProtocolPageText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/journal_protocol_page_placeholder"
+                        android:textColor="@color/ui_subtext"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/journalProtocolPrevButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/journal_prev_protocols" />
+
+                        <Button
+                            android:id="@+id/journalProtocolNextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:text="@string/journal_next_protocols" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/journalProtocolsText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/journal_protocols_placeholder"
+                        android:textColor="@color/ui_text"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/journalMonstersText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/journal_monsters_placeholder"
+                        android:textColor="@color/ui_text"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/journalAchievementsText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/journal_achievements_placeholder"
+                        android:textColor="@color/ui_text"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </ScrollView>
+
+            <Button
+                android:id="@+id/journalCloseButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/journal_close" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <ProgressBar
+        android:id="@+id/xpBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="10dp"
+        android:max="1000"
+        android:progress="0"
+        android:progressTint="@color/player" />
+
+    <TextView
+        android:id="@+id/xpText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="8dp"
+        android:text="@string/xp_placeholder"
+        android:textColor="@color/ui_subtext"
+        android:textSize="13sp" />
+
+    <Button
+        android:id="@+id/restartButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="@string/return_menu"
+        android:visibility="gone" />
+
+</LinearLayout>
